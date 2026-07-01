@@ -1,5 +1,6 @@
 
 import db from "../models";
+import { Op } from "sequelize";
 
 const { Product, Order, OrderDetail, AIRecommendationLog } = db;
 
@@ -8,7 +9,7 @@ export class RecommendationEngine {
     return await Product.findAll({
       where: {
         isActive: true,
-        [db.sequelize.Sequelize.Op.or]: [
+        [Op.or]: [
           { name: { $like: `%${keyword}%` } },
           { description: { $like: `%${keyword}%` } },
           { shortDescription: { $like: `%${keyword}%` } },
@@ -39,7 +40,7 @@ export class RecommendationEngine {
         products = await Product.findAll({
           where: {
             isActive: true,
-            id: { [db.sequelize.Sequelize.Op.notIn]: purchasedProductIds },
+            id: { [Op.notIn]: purchasedProductIds },
           },
           limit,
           order: [["isFeatured", "DESC"]],

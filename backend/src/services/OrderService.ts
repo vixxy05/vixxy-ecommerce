@@ -14,6 +14,8 @@ export class OrderService {
     console.log("createOrder called with items:", items);
     let orderItems: any[] = [];
     
+    let cartTotalAmount = 0;
+
     if (items && items.length > 0) {
       orderItems = items;
     } else {
@@ -22,6 +24,7 @@ export class OrderService {
         throw new Error("Cart is empty");
       }
       orderItems = (cart as any).items;
+      cartTotalAmount = Number((cart as any)?.totalAmount) || 0;
     }
 
     // Calculate total amount
@@ -82,7 +85,7 @@ export class OrderService {
     const payment = await paymentService.createPayment(
       order.id,
       userId,
-      ((cart as any)?.totalAmount) || 0,
+      cartTotalAmount,
       paymentMethod
     );
 

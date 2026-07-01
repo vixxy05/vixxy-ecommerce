@@ -92,15 +92,15 @@ export class ZaloPayService {
         paymentMethod: "ZALOPAY",
         amount,
         requestId: appTransId,
-        paymentUrl: response.data.order_url,
-        qrCodeUrl: response.data.qr_code,
+        paymentUrl: (responseData as any).order_url,
+        qrCodeUrl: (responseData as any).qr_code,
         paymentStatus: "PENDING",
       });
 
       return {
         paymentId: payment.id,
-        paymentUrl: response.data.order_url,
-        qrCodeUrl: response.data.qr_code,
+        paymentUrl: (responseData as any).order_url,
+        qrCodeUrl: (responseData as any).qr_code,
         requestId: appTransId,
       };
     } catch (error: any) {
