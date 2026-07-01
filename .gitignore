@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+users.json
+*.pyc
+.DS_Store
+Thumbs.db
+node_modules/
+.next/
+dist/
+build/
+*.tsbuildinfo
+database.sqlite
+*.sqlite
+*.sqlite3
+
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+.env.production
+.env.test
+
+# Cursor / VS Code (tùy chọn — bỏ dòng .vscode/ nếu muốn đẩy settings)
+.vscode/
