@@ -28,7 +28,7 @@ http://127.0.0.1:3000
 Tai khoan demo:
 
 ```text
-demo@vixxy.com / 1234
+user@vixxy.com / user123
 ```
 
 ## Cac thu muc/file cu
